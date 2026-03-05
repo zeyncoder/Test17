@@ -1,0 +1,23 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: zeynal
+      changes:
+        - createTable:
+            tableName: mehsul
+            columns:
+
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+
+              - column:
+                  name: product_name
+                  type: VARCHAR(255)
+
+              - column:
+                  name: price
+                  type: DOUBLE

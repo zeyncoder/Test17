@@ -16,8 +16,6 @@ public class ProductController {
 
     public ProductController(ProductService productService) {
         this.productService = productService;
-
-
     }
 
     @PostMapping
@@ -39,12 +37,12 @@ public class ProductController {
 
     @GetMapping
     public ResponseEntity<List<ProductDto>> getAll() {
-       return ResponseEntity.ok(productService.findAll());
+        return ResponseEntity.ok(productService.findAll());
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<ProductDto> updatePrice(@PathVariable Long id,
-                                                     @RequestBody ProductDto productDto) {
+                                                  @RequestBody ProductDto productDto) {
         try {
             return ResponseEntity.ok(productService.update(productDto, id));
         } catch (RuntimeException e) {
@@ -53,11 +51,11 @@ public class ProductController {
     }
 
 
-    @DeleteMapping
+    @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         try {
             productService.delete(id);
-            return ResponseEntity.noContent().build(); // 204
+            return ResponseEntity.noContent().build();
         } catch (RuntimeException e) {
             return ResponseEntity.notFound().build();
         }

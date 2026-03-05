@@ -1,33 +1,44 @@
+server:
+  address: localhost
+  port: 8080
+
 spring:
   datasource:
-    url: jdbc:h2:mem:testdb
-    driver-class-name: org.h2.Driver
-    username: sa
-    password:
-
-  h2:
-    console:
-      enabled: true
-      path: /h2-console
+    url: jdbc:postgresql://localhost:5432/testbase
+    username: postgres
+    password: java0101
+    driver-class-name: org.postgresql.Driver
 
   jpa:
-    database-platform: org.hibernate.dialect.H2Dialect
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
     hibernate:
-      ddl-auto: update
+      ddl-auto: none
     show-sql: true
 
-server:
-  port: 8080
-  spring:
-    datasource:
-      url: jdbc:postgresql://localhost:5432/demo1
-      username: postgres
-      password: java0101
-      driver-class-name: org.postgresql.Driver
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
 
-    jpa:
-      database-platform: org.hibernate.dialect.PostgreSQLDialect
-      hibernate:
-        ddl-auto: update
-      show-sql: true
+  data:
+    redis:
+      host: localhost
+      port: 6379
 
+  cache:
+    type: redis
+    redis:
+      time-to-live: 10s
+      key-prefix: "products::"
+      cache-null-values: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: prometheus,health,info
+  endpoint:
+    prometheus:
+      enabled: true
+  prometheus:
+    metrics:
+      export:
+        enabled: true

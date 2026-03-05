@@ -12,6 +12,6 @@ import lombok.ToString;
 
 public class ProductDto {
    private Long id;
-   private String fullname;
+   private String productName;
    private Double price;
 }

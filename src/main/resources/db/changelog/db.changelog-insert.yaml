@@ -1,0 +1,28 @@
+databaseChangeLog:
+  - changeSet:
+      id: 2
+      author: zeynal
+      changes:
+        - insert:
+            tableName: mehsul
+            columns:
+              - column:
+                  name: product_name
+                  value: "Laptop"
+              - column:
+                  name: price
+                  valueNumeric: 1500.00
+
+  - changeSet:
+      id: 3
+      author: zeynal
+      changes:
+        - insert:
+            tableName: mehsul
+            columns:
+              - column:
+                  name: product_name
+                  value: "Mouse"
+              - column:
+                  name: price
+                  valueNumeric: 25.50

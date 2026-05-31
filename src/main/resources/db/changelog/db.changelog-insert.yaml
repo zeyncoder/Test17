@@ -26,3 +26,17 @@ databaseChangeLog:
               - column:
                   name: price
                   valueNumeric: 25.50
+
+  - changeSet:
+       id: 4
+       author: zeynal
+       changes:
+         - insert:
+             tableName: mehsul
+             columns:
+               - column:
+                   name: product_name
+                   value: "Mac"
+               - column:
+                   name: price
+                   valueNumeric: 1226.50

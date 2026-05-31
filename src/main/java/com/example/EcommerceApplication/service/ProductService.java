@@ -74,8 +74,9 @@ public class ProductService {
 
 
     @Cacheable(
+            value = "products",
             key = "'all'",
-            unless = "#result != null && #result.size() == 1"
+            unless = "#result.isEmpty()"
     )
     public List<ProductDto> findAll() {
 
